@@ -257,8 +257,8 @@ const RUN_H=[5,6,8,10,12,14,16,18,20];function jstNow(){return new Date(Date.now
     else if(d.status==="要確認") st=`<span class="status bad">投稿を止めています：${esc(d.error||"内容を確認してください")}</span>`;
     else if(d.status==="投稿中") st=`<span class="status wait">投稿しています…</span>`; else st=`<span class="status wait">投稿待ち（次の巡回 ${nextRunLabel()} ごろに投稿します）</span>`;
     let retry="";
-    if(d.status==="要確認") retry=`<div class="actions"><button class="primary" data-act="toedit" data-id="${esc(d.id)}">直す</button><button class="ghost" data-act="retry" data-id="${esc(d.id)}">このまま投稿</button></div>`;
-    else if(d.status==="失敗"||stale) retry=`<div class="actions"><button class="primary" data-act="retry" data-id="${esc(d.id)}">もう一度</button><button class="ghost" data-act="toedit" data-id="${esc(d.id)}">返信するに戻す</button></div>`;
+    if(d.status==="要確認") retry=`<div class="actions"><button class="primary" data-act="toedit" data-id="${esc(d.id)}">直す</button><button class="ghost" data-act="retry" data-id="${esc(d.id)}">このまま投稿</button><button class="ghost" data-act="skipok" data-id="${esc(d.id)}">投稿しない</button></div>`;
+    else if(d.status==="失敗"||stale) retry=`<div class="actions"><button class="primary" data-act="retry" data-id="${esc(d.id)}">もう一度</button><button class="ghost" data-act="toedit" data-id="${esc(d.id)}">返信するに戻す</button><button class="ghost" data-act="skipok" data-id="${esc(d.id)}">投稿しない</button></div>`;
     else if(d.status==="投稿待ち") retry=`<div class="actions"><button class="ghost" data-act="toedit" data-id="${esc(d.id)}">取り消して直す</button></div>`;
     return `<article class="card">${meta(d)}${st}<div><div class="label">投稿する文</div><div class="draft">${esc(d.finalText)}</div></div>${retry}</article>`;
   }
